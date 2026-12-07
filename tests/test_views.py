@@ -247,6 +247,11 @@ def test_orga_view_post(orga_client, event):
             == "Nothing here"
         )
         assert event.settings.broadcast_tools_lower_thirds_export_voctomix is True
+        log = ActivityLog.objects.select_related("event").get(
+            event=event, action_type="pretalx_broadcast_tools.settings.update"
+        )
+    assert "broadcast_tools_pdf_show_internal_notes" in log.data
+    assert str(log.display) == "The broadcast tools settings have been modified."
 
 
 @pytest.mark.django_db

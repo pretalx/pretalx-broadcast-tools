@@ -41,3 +41,15 @@ def register_data_exporter(sender, **kwargs):
     from .exporter import PDFExporter  # noqa: PLC0415 -- receiver
 
     return PDFExporter
+
+
+@receiver(
+    activitylog_display, dispatch_uid="pretalx_broadcast_tools_activitylog_display"
+)
+def activitylog_display_receiver(sender, activitylog, **kwargs):
+    names = {
+        "pretalx_broadcast_tools.settings.update": _(
+            "The broadcast tools settings have been modified."
+        )
+    }
+    return names.get(activitylog.action_type)

@@ -1,6 +1,7 @@
 from tempfile import NamedTemporaryFile
+from xml.sax.saxutils import escape
 
-from django.utils.translation import gettext_noop
+from django.utils.translation import gettext_lazy, gettext_noop
 from i18nfield.strings import LazyI18nString
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
@@ -117,9 +118,11 @@ class PDFInfoPage(Flowable):
                     ),
                     self.event.name.localize(self.event.locale),
                     talk_start.isoformat(),
-                    f"Day {self.day['index']}",
+                    self._localize(_("Day {index}")).format(index=self.day["index"]),
                     self.room["name"].localize(self.event.locale),
-                    f"Schedule {self.schedule.version}",
+                    self._localize(_("Schedule {version}")).format(
+                        version=self.schedule.version
+                    ),
                 ]
             ),
         )
@@ -139,8 +142,8 @@ class PDFInfoPage(Flowable):
             Paragraph(
                 " | ".join(
                     [
-                        self._localize(self.event.name),
-                        self._localize(self.room["name"]),
+                        escape(self._localize(self.event.name)),
+                        escape(self._localize(self.room["name"])),
                         talk_start.strftime("%F"),
                         f"{talk_start.strftime('%T')} - {talk_end.strftime('%T')}",
                     ]
@@ -258,12 +261,12 @@ class PDFInfoPage(Flowable):
                 line = raw_line.strip()
                 if not line:
                     continue
-                self._add(Paragraph(line, style=self.style["Notes"]))
+                self._add(Paragraph(escape(line), style=self.style["Notes"]))
 
 
 class PDFExporter(ScheduleData):
     identifier = "broadcast_pdf"
-    verbose_name = "Broadcast Tools PDF"
+    verbose_name = gettext_lazy("Broadcast Tools PDF")
     public = False
     show_qrcode = False
     icon = "fa-file-pdf"
