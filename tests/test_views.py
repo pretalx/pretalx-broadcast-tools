@@ -216,30 +216,45 @@ def test_orga_view_get(orga_client, event):
 
 
 @pytest.mark.django_db
-def test_orga_view_forbidden_for_reviewer(review_client, event):
-    response = review_client.get(
+@pytest.mark.parametrize(
+    ("user_kind", "expected"),
+    (("anonymous", 302), ("no_access", 404), ("reviewer", 404)),
+)
+def test_orga_view_forbidden(client, event, review_user, user_kind, expected):
+    if user_kind == "reviewer":
+        client.force_login(review_user)
+    elif user_kind == "no_access":
+        with scopes_disabled():
+            user = User.objects.create_user(
+                password="otherpassw0rd",
+                email="other@example.org",
+                name="Other User",
+                email_verification_state=EmailVerificationState.VERIFIED,
+            )
+        client.force_login(user)
+    response = client.get(
         reverse("plugins:pretalx_broadcast_tools:orga", kwargs={"event": event.slug})
     )
-    assert response.status_code in (403, 404)
+    assert response.status_code == expected
 
 
 @pytest.mark.django_db
 def test_orga_view_post(orga_client, event):
-    response = orga_client.post(
-        reverse("plugins:pretalx_broadcast_tools:orga", kwargs={"event": event.slug}),
-        {
-            "broadcast_tools_lower_thirds_no_talk_info_0": "Nothing here",
-            "broadcast_tools_lower_thirds_info_string_0": "{CODE}",
-            "broadcast_tools_lower_thirds_export_voctomix": "on",
-            "broadcast_tools_room_info_lower_content": "public_qr",
-            "broadcast_tools_room_info_show_next_talk": "on",
-            "broadcast_tools_pdf_show_internal_notes": "on",
-            "broadcast_tools_pdf_ignore_do_not_record": "",
-            "broadcast_tools_pdf_questions_to_include": "1,2",
-            "broadcast_tools_pdf_additional_content": "hello",
-        },
-        follow=True,
-    )
+    url = reverse("plugins:pretalx_broadcast_tools:orga", kwargs={"event": event.slug})
+    data = {
+        "broadcast_tools_lower_thirds_no_talk_info_0": "Nothing here",
+        "broadcast_tools_lower_thirds_info_string_0": "{CODE}",
+        "broadcast_tools_lower_thirds_export_voctomix": "on",
+        "broadcast_tools_room_info_lower_content": "public_qr",
+        "broadcast_tools_room_info_show_next_talk": "on",
+        "broadcast_tools_pdf_show_internal_notes": "on",
+        "broadcast_tools_pdf_ignore_do_not_record": "",
+        "broadcast_tools_pdf_questions_to_include": "1,2",
+        "broadcast_tools_pdf_additional_content": "hello",
+    }
+    response = orga_client.post(url, data, follow=True)
+    assert response.status_code == 200
+    response = orga_client.post(url, data, follow=True)
     assert response.status_code == 200
     with scopes_disabled():
         assert (

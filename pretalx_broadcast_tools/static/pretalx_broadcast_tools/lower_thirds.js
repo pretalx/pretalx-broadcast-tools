@@ -14,34 +14,34 @@ function update_lower_third() {
     lt_box.style.backgroundColor = event_info['color'];
 
     if (!room_name) {
-        lt_title.innerHTML = 'Room not found. Please check your configuration.';
-        lt_speaker.innerHTML = '';
-        lt_infoline.innerHTML = '';
+        lt_title.textContent = i18n.roomNotFound;
+        lt_speaker.textContent = '';
+        lt_infoline.textContent = '';
         lt_box.style.borderBottom = 'none';
         return;
     }
 
     if (!schedule)  {
-        lt_title.innerHTML = 'Waiting for schedule ...';
+        lt_title.textContent = i18n.waiting;
         return;
     }
 
     if ('error' in schedule) {
-        lt_title.innerHTML = 'Error';
-        lt_speaker.innerHTML = schedule['error'].join('<br>');
-        lt_infoline.innerHTML = '';
+        lt_title.textContent = i18n.error;
+        set_lines(lt_speaker, schedule['error']);
+        lt_infoline.textContent = '';
         return;
     }
 
     let current_talk = get_current_talk(5);
     if (current_talk) {
-        lt_title.innerHTML = current_talk['title'];
-        lt_speaker.innerHTML = current_talk['persons'].join(', ');
+        lt_title.textContent = current_talk['title'];
+        lt_speaker.textContent = current_talk['persons'].join(', ');
         lt_infoline.innerHTML = current_talk['infoline'];
     } else {
-        lt_title.innerHTML = event_info['no_talk'];
-        lt_speaker.innerHTML = '';
-        lt_infoline.innerHTML = '';
+        lt_title.textContent = event_info['no_talk'];
+        lt_speaker.textContent = '';
+        lt_infoline.textContent = '';
     }
 
     if (current_talk && current_talk['track']) {

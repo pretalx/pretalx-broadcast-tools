@@ -4,6 +4,19 @@ const ri_title    = document.getElementById('broadcast_tools_room_info_title');
 const ri_speaker  = document.getElementById('broadcast_tools_room_info_speaker');
 const ri_qr       = document.getElementById('broadcast_tools_room_info_qr');
 
+function make_img(src, alt) {
+    let img = document.createElement('img');
+    img.src = src;
+    img.alt = alt;
+    return img;
+}
+
+function make_p(text) {
+    let p = document.createElement('p');
+    p.textContent = text;
+    return p;
+}
+
 function update_room_info() {
     let room_name = get_room_name();
 
@@ -13,30 +26,30 @@ function update_room_info() {
     }
 
     if (!room_name) {
-        ri_roomname.innerHTML = event_info['name'];
-        ri_title.innerHTML = 'Backstage';
-        ri_speaker.innerHTML = '';
+        ri_roomname.textContent = event_info['name'];
+        ri_title.textContent = i18n.backstage;
+        ri_speaker.textContent = '';
         ri_box.style.backgroundColor = event_info['color'];
         return;
     }
 
     if (!schedule)  {
-        ri_speaker.innerHTML = 'Waiting for schedule ...';
+        ri_speaker.textContent = i18n.waiting;
         return;
     }
 
     if ('error' in schedule) {
-        ri_title.innerHTML = 'Error';
-        ri_speaker.innerHTML = schedule['error'].join('<br>');
-        ri_qr.innerHTML = '';
+        ri_title.textContent = i18n.error;
+        set_lines(ri_speaker, schedule['error']);
+        ri_qr.replaceChildren();
         return;
     }
 
     if (!schedule['rooms'].includes(room_name)) {
-        ri_roomname.innerHTML = event_info['name'];
-        ri_title.innerHTML = room_name;
-        ri_speaker.innerHTML = '';
-        ri_qr.innerHTML = '';
+        ri_roomname.textContent = event_info['name'];
+        ri_title.textContent = room_name;
+        ri_speaker.textContent = '';
+        ri_qr.replaceChildren();
         ri_box.style.backgroundColor = event_info['color'];
         return;
     }
@@ -45,30 +58,34 @@ function update_room_info() {
     let next_talk = get_next_talk();
 
     if (current_talk) {
-        let qr_info;
+        let qr_info = [];
         if (event_info['room-info']['lower_info'] == 'feedback_qr') {
-            qr_info = '<img src="' + current_talk['urls']['feedback_qr'] + '" alt="Feedback QR Code"><p>Leave Feedback by scanning the code or visiting ' + current_talk['urls']['feedback'] + '</p>';
+            qr_info = [
+                make_img(current_talk['urls']['feedback_qr'], i18n.feedbackQrAlt),
+                make_p(i18n.feedbackText + ' ' + current_talk['urls']['feedback']),
+            ];
         } else if (event_info['room-info']['lower_info'] == 'public_qr') {
-            qr_info = '<img src="' + current_talk['urls']['public_qr'] + '" alt="QR Code linking to URL below"><p>' + current_talk['urls']['public'] + '</p>';
+            qr_info = [
+                make_img(current_talk['urls']['public_qr'], i18n.publicQrAlt),
+                make_p(current_talk['urls']['public']),
+            ];
         } else if (event_info['room-info']['lower_info'] == 'talk_image' && current_talk['image_url']) {
-            qr_info = '<img src="' + current_talk['image_url'] + '" alt="Talk image">';
-        } else {
-            qr_info = '';
+            qr_info = [make_img(current_talk['image_url'], i18n.talkImageAlt)];
         }
 
-        ri_roomname.innerHTML = room_name;
-        ri_title.innerHTML = current_talk['title'];
-        ri_speaker.innerHTML = current_talk['persons'].join(', ');
-        ri_qr.innerHTML = qr_info;
+        ri_roomname.textContent = room_name;
+        ri_title.textContent = current_talk['title'];
+        ri_speaker.textContent = current_talk['persons'].join(', ');
+        ri_qr.replaceChildren(...qr_info);
     } else {
-        ri_roomname.innerHTML = event_info['name'];
-        ri_title.innerHTML = room_name;
-        ri_qr.innerHTML = '';
+        ri_roomname.textContent = event_info['name'];
+        ri_title.textContent = room_name;
+        ri_qr.replaceChildren();
 
         if (next_talk && event_info['room-info']['show_next_talk']) {
-            ri_speaker.innerHTML = format_time_from_pretalx(next_talk['start']) + ' ' + next_talk['title'];
+            ri_speaker.textContent = format_time_from_pretalx(next_talk['start']) + ' ' + next_talk['title'];
         } else {
-            ri_speaker.innerHTML = '';
+            ri_speaker.textContent = '';
         }
     }
 

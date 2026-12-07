@@ -7,7 +7,7 @@ const rt_eventbar_fill = document.getElementById('broadcast_tools_room_timer_eve
 const rt_eventbar_text = document.getElementById('broadcast_tools_room_timer_eventbar_text');
 
 function set_timer(text, color, flashing) {
-    rt_timeleft.innerHTML = text;
+    rt_timeleft.textContent = text;
     rt_timeleft.style.color = color;
     rt_timeleft.classList.toggle('flashing', flashing);
 }
@@ -45,12 +45,12 @@ function update_room_info() {
     if (!schedule) {
         set_timer('', 'white', false);
         rt_eventbar_fill.style.width = '0';
-        rt_eventbar_text.textContent = 'Waiting for schedule \u2026';
+        rt_eventbar_text.textContent = i18n.waiting;
         return;
     }
 
     if ('error' in schedule) {
-        set_timer('Error', 'white', false);
+        set_timer(i18n.error, 'white', false);
         rt_eventbar_fill.style.width = '0';
         rt_eventbar_text.textContent = schedule['error'].join(' / ');
         return;

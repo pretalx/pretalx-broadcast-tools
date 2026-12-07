@@ -130,6 +130,22 @@ def test_pdf_exporter_render(rich_schedule):
 
 
 @pytest.mark.django_db
+def test_pdf_exporter_escapes_speaker_markup(rich_schedule):
+    event = rich_schedule
+    markup = '<b>unbalanced <img src="http://127.0.0.1:1/x.png"/> & <font'
+    with scopes_disabled():
+        sub = event.submissions.get(title__startswith="Full Talk")
+        Submission.objects.filter(pk=sub.pk).update(
+            title=markup, abstract=markup, notes=markup
+        )
+        Answer.objects.filter(submission=sub).update(answer=markup)
+        User.objects.filter(email="spk@example.org").update(name=markup)
+    with scope(event=event):
+        _, _, content = PDFExporter(event.current_schedule).render()
+    assert content.startswith(b"%PDF")
+
+
+@pytest.mark.django_db
 def test_pdf_exporter_render_minimal(event, submission, schedule):
     with scope(event=event):
         exporter = PDFExporter(event.current_schedule)

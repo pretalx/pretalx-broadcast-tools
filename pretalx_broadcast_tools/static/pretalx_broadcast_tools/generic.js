@@ -2,6 +2,17 @@ schedule = null;
 event_info = null;
 req = {};
 static_hash = null;
+i18n = document.body.dataset;
+
+function set_lines(element, lines) {
+    element.replaceChildren();
+    lines.forEach((line, index) => {
+        if (index > 0) {
+            element.appendChild(document.createElement('br'));
+        }
+        element.appendChild(document.createTextNode(line));
+    });
+}
 
 function get_current_talk(max_offset) {
     let room_name = get_room_name();

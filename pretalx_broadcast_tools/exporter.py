@@ -152,18 +152,21 @@ class PDFInfoPage(Flowable):
             )
         )
         self._add(
-            Paragraph(self.talk.submission.title, style=self.style["Title"]), gap=0
+            Paragraph(escape(self.talk.submission.title), style=self.style["Title"]),
+            gap=0,
         )
         self._space()
 
         for spk in self.talk.submission.speakers.all():
-            self._checkbox_text(spk.get_display_name(), style=self.style["Speaker"])
+            self._checkbox_text(
+                escape(spk.get_display_name()), style=self.style["Speaker"]
+            )
         self._space()
 
         if self.talk.submission.track:
             self._add(
                 Paragraph(
-                    f"{self._localize(_('Track:'))} {self._localize(self.talk.submission.track.name)}",
+                    f"{self._localize(_('Track:'))} {escape(self._localize(self.talk.submission.track.name))}",
                     style=self.style["Meta"],
                 )
             )
@@ -197,7 +200,9 @@ class PDFInfoPage(Flowable):
 
         if self.talk.submission.abstract:
             self._add(
-                Paragraph(self.talk.submission.abstract, style=self.style["Abstract"])
+                Paragraph(
+                    escape(self.talk.submission.abstract), style=self.style["Abstract"]
+                )
             )
 
         if self.event.settings.broadcast_tools_pdf_additional_content:
@@ -221,8 +226,8 @@ class PDFInfoPage(Flowable):
                 if answer.question.id not in self._questions:
                     continue
                 self._question_text(
-                    self._localize(answer.question.question),
-                    answer.answer,
+                    escape(self._localize(answer.question.question)),
+                    escape(answer.answer),
                     style=self.style["Question"],
                 )
 
@@ -231,8 +236,10 @@ class PDFInfoPage(Flowable):
                     if answer.question.id not in self._questions:
                         continue
                     self._question_text(
-                        f"{self._localize(answer.question.question)} ({spk.get_display_name()})",
-                        answer.answer,
+                        escape(
+                            f"{self._localize(answer.question.question)} ({spk.get_display_name()})"
+                        ),
+                        escape(answer.answer),
                         style=self.style["Question"],
                     )
 
@@ -245,7 +252,7 @@ class PDFInfoPage(Flowable):
                 line = raw_line.strip()
                 if not line:
                     continue
-                self._add(Paragraph(line, style=self.style["Notes"]))
+                self._add(Paragraph(escape(line), style=self.style["Notes"]))
 
         if (
             self.talk.submission.internal_notes
