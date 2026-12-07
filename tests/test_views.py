@@ -1,9 +1,13 @@
 import pytest
+from django.contrib.auth.models import AnonymousUser
 from django.core.files.base import ContentFile
 from django.urls import reverse
 from django_scopes import scope, scopes_disabled
 from i18nfield.strings import LazyI18nString
 
+from pretalx.common.models import ActivityLog
+from pretalx.person.enums import EmailVerificationState
+from pretalx.person.models import User
 from pretalx.schedule.domain.release import freeze_schedule
 from pretalx.schedule.models import TalkSlot
 from pretalx.submission.models import Submission
@@ -164,11 +168,12 @@ def test_static_html_views(client, event, name):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize("kind", ("feedback_qr_id", "public_qr_id"))
-def test_qr_views(client, event, submission, schedule, kind):
+@pytest.mark.parametrize("lookup", ("id", "code"))
+def test_qr_views(client, event, submission, schedule, kind, lookup):
     response = client.get(
         reverse(
             f"plugins:pretalx_broadcast_tools:{kind}",
-            kwargs={"event": event.slug, "talk": submission.id},
+            kwargs={"event": event.slug, "talk": getattr(submission, lookup)},
         )
     )
     assert response.status_code == 200

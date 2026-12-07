@@ -208,14 +208,17 @@ def speaker_question(event, submission):
 @pytest.fixture
 def slot(event, submission, room):
     with scopes_disabled():
-        return TalkSlot.objects.create(
+        slot, _ = TalkSlot.objects.update_or_create(
             submission=submission,
             schedule=event.wip_schedule,
-            room=room,
-            start=event.datetime_from,
-            end=event.datetime_from + dt.timedelta(minutes=60),
-            is_visible=True,
+            defaults={
+                "room": room,
+                "start": event.datetime_from,
+                "end": event.datetime_from + dt.timedelta(minutes=60),
+                "is_visible": True,
+            },
         )
+        return slot
 
 
 @pytest.fixture

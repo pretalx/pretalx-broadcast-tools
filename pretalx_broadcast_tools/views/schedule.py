@@ -75,7 +75,7 @@ class BroadcastToolsScheduleView(EventPermissionRequired, ScheduleMixin, View):
                                     "plugins:pretalx_broadcast_tools:feedback_qr_id",
                                     kwargs={
                                         "event": schedule.event.slug,
-                                        "talk": talk.submission.id,
+                                        "talk": talk.submission.code,
                                     },
                                 ),
                                 "public": f"{schedule.event.custom_domain or settings.SITE_URL}{talk.submission.urls.public}",
@@ -83,7 +83,7 @@ class BroadcastToolsScheduleView(EventPermissionRequired, ScheduleMixin, View):
                                     "plugins:pretalx_broadcast_tools:public_qr_id",
                                     kwargs={
                                         "event": schedule.event.slug,
-                                        "talk": talk.submission.id,
+                                        "talk": talk.submission.code,
                                     },
                                 ),
                             },
