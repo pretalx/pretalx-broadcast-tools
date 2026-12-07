@@ -116,6 +116,10 @@ install pretalx up front yourself:
 ``just install-pretalx``
     Install the latest pretalx from git (runs before tests if no pretalx is installed).
 
+Security
+--------
+
+If you find a security issue in this plugin, please report it to security@pretalx.com.
 
 License
 -------
