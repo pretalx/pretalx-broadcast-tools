@@ -15,6 +15,13 @@ class BroadcastToolsOrgaView(PermissionRequired, FormView):
 
     def form_valid(self, form):
         form.save()
+        if form.has_changed():
+            self.request.event.log_action(
+                "pretalx_broadcast_tools.settings.update",
+                person=self.request.user,
+                orga=True,
+                data={k: form.cleaned_data.get(k) for k in form.changed_data},
+            )
         return super().form_valid(form)
 
     def get_object(self):
