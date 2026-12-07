@@ -42,7 +42,7 @@ def needs_voctomix_export(event):
     return not last_rebuild or now() - last_rebuild >= timedelta(hours=1)
 
 
-@receiver(periodic_task)
+@receiver(periodic_task, dispatch_uid="pretalx_broadcast_tools_periodic_task")
 def periodic_event_services(sender, **kwargs):
     two_days_ago = now().date() - timedelta(days=2)
     events = Event.objects.with_plugin("pretalx_broadcast_tools").filter(

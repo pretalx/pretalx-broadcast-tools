@@ -5,7 +5,7 @@ from django.utils.translation import gettext_noop
 from i18nfield.strings import LazyI18nString
 
 from pretalx.common.models.settings import hierarkey
-from pretalx.common.signals import register_data_exporters
+from pretalx.common.signals import activitylog_display, register_data_exporters
 from pretalx.orga.signals import nav_event_settings
 
 hierarkey.add_default(
@@ -18,7 +18,7 @@ hierarkey.add_default(
 hierarkey.add_default("broadcast_tools_lower_thirds_info_string", "", LazyI18nString)
 
 
-@receiver(nav_event_settings)
+@receiver(nav_event_settings, dispatch_uid="pretalx_broadcast_tools_nav_event_settings")
 def navbar_info(sender, request, **kwargs):
     url = resolve(request.path_info)
     if not request.user.has_perm("event.update_event", request.event):
@@ -36,7 +36,10 @@ def navbar_info(sender, request, **kwargs):
     ]
 
 
-@receiver(register_data_exporters, dispatch_uid="exporter_broadcast_pdf")
+@receiver(
+    register_data_exporters,
+    dispatch_uid="pretalx_broadcast_tools_exporter_broadcast_pdf",
+)
 def register_data_exporter(sender, **kwargs):
     from .exporter import PDFExporter  # noqa: PLC0415 -- receiver
 
