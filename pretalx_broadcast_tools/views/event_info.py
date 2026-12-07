@@ -4,6 +4,8 @@ import pathlib
 from django.http import JsonResponse
 from django.views import View
 
+from pretalx.cfp.views.event import EventPageMixin
+
 
 def _compute_static_hash():
     base = pathlib.Path(__file__).parent.parent
@@ -17,7 +19,7 @@ def _compute_static_hash():
 _static_hash = _compute_static_hash()
 
 
-class BroadcastToolsEventInfoView(View):
+class BroadcastToolsEventInfoView(EventPageMixin, View):
     def get(self, request, *args, **kwargs):
         color = self.request.event.primary_color or "#3aa57c"
         return JsonResponse(

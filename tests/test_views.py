@@ -189,6 +189,42 @@ def test_qr_views_unknown_talk(client, event, kind):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("kind", ("feedback_qr_id", "public_qr_id"))
+def test_qr_views_unscheduled_talk(client, event, submission, kind):
+    response = client.get(
+        reverse(
+            f"plugins:pretalx_broadcast_tools:{kind}",
+            kwargs={"event": event.slug, "talk": submission.code},
+        )
+    )
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "name", ("event_info", "lowerthirds", "room_info", "room_timer")
+)
+def test_public_views_hidden_for_non_public_event(client, event, name):
+    with scopes_disabled():
+        event.is_public = False
+        event.save()
+    response = client.get(
+        reverse(f"plugins:pretalx_broadcast_tools:{name}", kwargs={"event": event.slug})
+    )
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_schedule_json_hidden_without_public_schedule(client, event, slot):
+    response = client.get(
+        reverse(
+            "plugins:pretalx_broadcast_tools:schedule", kwargs={"event": event.slug}
+        )
+    )
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
 def test_qr_view_custom_domain(rf, event, submission, schedule):
     with scopes_disabled():
         event.custom_domain = "https://talks.example.org"
@@ -196,12 +232,13 @@ def test_qr_view_custom_domain(rf, event, submission, schedule):
     with scope(event=event):
         request = rf.get("/")
         request.event = event
+        request.user = AnonymousUser()
         for view_class in (
             BroadcastToolsPublicQrCodeSvg,
             BroadcastToolsFeedbackQrCodeSvg,
         ):
             response = view_class.as_view()(
-                request, event=event.slug, talk=submission.id
+                request, event=event.slug, talk=str(submission.id)
             )
             assert response.status_code == 200
             assert response["Content-Type"] == "image/svg+xml"

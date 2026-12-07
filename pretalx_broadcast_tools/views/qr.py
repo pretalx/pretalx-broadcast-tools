@@ -18,19 +18,29 @@ def _make_svg_response(url):
     return HttpResponse(svg_data, content_type="image/svg+xml")
 
 
+def _get_talk(request, talk):
+    # Older room-info URLs use the numeric submission ID, newer ones the code.
+    submissions = request.event.submissions.all()
+    if talk.isdigit():
+        submission = submissions.filter(id=int(talk)).first()
+    else:
+        submission = submissions.filter(code__iexact=talk).first()
+    if not submission or not request.user.has_perm(
+        "submission.view_public_submission", submission
+    ):
+        raise Http404
+    return submission
+
+
 class BroadcastToolsFeedbackQrCodeSvg(View):
     def get(self, request, *args, **kwargs):
-        talk = self.request.event.submissions.filter(id=kwargs["talk"]).first()
-        if not talk:
-            raise Http404
+        talk = _get_talk(request, kwargs["talk"])
         domain = request.event.custom_domain or settings.SITE_URL
         return _make_svg_response(f"{domain}{talk.urls.feedback}")
 
 
 class BroadcastToolsPublicQrCodeSvg(View):
     def get(self, request, *args, **kwargs):
-        talk = self.request.event.submissions.filter(id=kwargs["talk"]).first()
-        if not talk:
-            raise Http404
+        talk = _get_talk(request, kwargs["talk"])
         domain = request.event.custom_domain or settings.SITE_URL
         return _make_svg_response(f"{domain}{talk.urls.public}")
