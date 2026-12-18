@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-13 06:37+0100\n"
+"POT-Creation-Date: 2026-12-18 23:15+0100\n"
 "PO-Revision-Date: 2025-02-05 12:56+0000\n"
 "Last-Translator: Harrissou Sant-anna <delazj@gmail.com>\n"
-"Language-Team: French <http://translate.pretalx.com/projects/"
-"pretalx-plugin-broadcast-tools/pretalx-plugin-broadcast-tools/fr/>\n"
+"Language-Team: French <http://translate.pretalx.com/projects/pretalx-plugin-"
+"broadcast-tools/pretalx-plugin-broadcast-tools/fr/>\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,222 +19,316 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.6.2\n"
 
-#: apps.py:12
+#: pretalx_broadcast_tools/apps.py
 msgid "Broadcasting Tools"
 msgstr ""
 
-#: apps.py:15
+#: pretalx_broadcast_tools/apps.py
 msgid ""
 "Some tools which can be used for supporting a broadcasting software, for "
 "example a 'lower third' page which can be embedded into your broadcasting "
 "software"
 msgstr ""
 
-#: exporter.py:124
+#: pretalx_broadcast_tools/apps.py
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
+msgid "Settings"
+msgstr ""
+
+#: pretalx_broadcast_tools/exporter.py
+#, python-brace-format
+msgid "Day {index}"
+msgstr ""
+
+#: pretalx_broadcast_tools/exporter.py
+#, python-brace-format
+msgid "Schedule {version}"
+msgstr ""
+
+#: pretalx_broadcast_tools/exporter.py
 msgid "DO NOT RECORD - DO NOT STREAM"
 msgstr "NE PAS ENREGISTRER - NE PAS DIFFUSER EN CONTINU"
 
-#: exporter.py:167
+#: pretalx_broadcast_tools/exporter.py
+msgid "Track:"
+msgstr ""
+
+#: pretalx_broadcast_tools/exporter.py
 msgid "Duration"
 msgstr "Durée"
 
-#: exporter.py:168
+#: pretalx_broadcast_tools/exporter.py
 msgid "Language"
 msgstr "Langue"
 
-#: exporter.py:169
+#: pretalx_broadcast_tools/exporter.py
 msgid "Type"
 msgstr "Type"
 
-#: exporter.py:170
+#: pretalx_broadcast_tools/exporter.py
 msgid "Code"
 msgstr "Code"
 
-#: exporter.py:214
+#: pretalx_broadcast_tools/exporter.py
 msgid "Questions"
 msgstr "Questions"
 
-#: exporter.py:242
+#: pretalx_broadcast_tools/exporter.py
 msgid "Notes"
 msgstr "Notes"
 
-#: exporter.py:264
+#: pretalx_broadcast_tools/exporter.py
 msgid "Internal Notes"
 msgstr "Notes internes"
 
-#: forms.py:10
+#: pretalx_broadcast_tools/exporter.py
+msgid "Broadcast Tools PDF"
+msgstr ""
+
+#: pretalx_broadcast_tools/forms.py
 msgid "Will be shown as talk title if there's currently no talk running."
 msgstr ""
 
-#: forms.py:12
+#: pretalx_broadcast_tools/forms.py
 msgid "\"No talk running\" information"
 msgstr ""
 
-#: forms.py:18
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "Will only be shown if there's a talk running. You may use the place holders "
 "mentioned below. The info line will be shown on the bottom right side of the "
 "lower third. Setting this to an empty string will hide the line entirely."
 msgstr ""
 
-#: forms.py:23
+#: pretalx_broadcast_tools/forms.py
 msgid "Info line"
 msgstr ""
 
-#: forms.py:29
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "If checked, pretalx will periodically generate voctomix-compatible lower "
 "thirds images and make them available as <code>.tar.gz</code>."
 msgstr ""
 
-#: forms.py:32
+#: pretalx_broadcast_tools/forms.py
 msgid "Generate voctomix lower thirds"
 msgstr ""
 
-#: forms.py:47
+#: pretalx_broadcast_tools/forms.py
+msgid "No lower content"
+msgstr ""
+
+#: pretalx_broadcast_tools/forms.py
+msgid "QR code linking to the 'talk detail' page"
+msgstr ""
+
+#: pretalx_broadcast_tools/forms.py
+msgid "QR code linking to the feedback page of the currently running talk"
+msgstr ""
+
+#: pretalx_broadcast_tools/forms.py
+msgid "session image uploaded by the speaker(s)"
+msgstr ""
+
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "If a talk is running, the room info page will always show the talk title and "
 "the list of speakers. The content below is configurable here."
 msgstr ""
 
-#: forms.py:51
+#: pretalx_broadcast_tools/forms.py
 msgid "lower content"
 msgstr ""
 
-#: forms.py:56
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "If no talk is running in the room, show the time and title of the next talk "
 "in the room."
 msgstr ""
 
-#: forms.py:59
+#: pretalx_broadcast_tools/forms.py
 msgid "Show next talk"
 msgstr ""
 
-#: forms.py:65
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "If checked, the value of the 'internal notes' field in a submission will get "
 "added to the pdf export."
 msgstr ""
 
-#: forms.py:68
+#: pretalx_broadcast_tools/forms.py
 msgid "Show internal notes in pdf export"
 msgstr ""
 
-#: forms.py:73
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "If checked, 'do not record' talks will not generate a page in the pdf export."
 msgstr ""
 
-#: forms.py:76
+#: pretalx_broadcast_tools/forms.py
 msgid "Ignore 'do not record' talks when generating pdf"
 msgstr ""
 
-#: forms.py:81
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "Comma-Separated list of question ids to include in pdf export. If empty, no "
 "questions will get added."
 msgstr ""
 
-#: forms.py:84
+#: pretalx_broadcast_tools/forms.py
 msgid "Questions to include"
 msgstr ""
 
-#: forms.py:89
+#: pretalx_broadcast_tools/forms.py
 msgid ""
 "Additional content to print onto the PDF export. Will get printed as-is. You "
 "may use the place holders mentioned below."
 msgstr ""
 
-#: forms.py:93
+#: pretalx_broadcast_tools/forms.py
 msgid "Additional text"
 msgstr ""
 
-#: signals.py:13
+#: pretalx_broadcast_tools/signals.py
 msgid "Sorry, there's currently no talk running"
 msgstr ""
 
-#: signals.py:27
+#: pretalx_broadcast_tools/signals.py
 msgid "broadcast tools"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:8
+#: pretalx_broadcast_tools/signals.py
+msgid "The broadcast tools settings have been modified."
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
+msgid "lower thirds"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
+msgid "Room not found. Please check your configuration."
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_timer.html
+msgid "Waiting for schedule ..."
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_timer.html
+msgid "Error"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+msgid "Loading ..."
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_timer.html
+msgid ""
+"Content should appear soon. If not, please verify you have Javascript "
+"enabled."
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "broadcasting tools"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:13
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "room"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:14
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "Feature"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:21
-#: templates/pretalx_broadcast_tools/orga.html:55
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "Lower Thirds"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:22
-#: templates/pretalx_broadcast_tools/orga.html:63
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "Room Info"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:23
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "Room Timer"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:28
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "Download voctomix-compatible lower thirds images"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:30
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "Placeholders"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:31
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid ""
 "pretalx will automatically replace some placeholders in your custom content:"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:34
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid ""
 "talk code (<code>MUX9U3</code> for example) - most useful in combination "
 "with pretalx-proposal-redirects or something like that"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:37
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "The event slug"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:40
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "URL to the talk feedback page."
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:43
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "The talk slug"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:46
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "URL to the talk detail page."
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:48
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "or"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:49
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "Track name in plain text or coloured using the track colour."
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:52
-msgid "Settings"
-msgstr ""
-
-#: templates/pretalx_broadcast_tools/orga.html:70
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "PDF Export"
 msgstr ""
 
-#: templates/pretalx_broadcast_tools/orga.html:86
-msgid "Save"
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+msgid "room info"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+msgid "Backstage"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+msgid "Feedback QR Code"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+msgid "Leave Feedback by scanning the code or visiting"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+msgid "QR Code linking to URL below"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
+msgid "Talk image"
+msgstr ""
+
+#: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_timer.html
+msgid "room timer"
 msgstr ""
