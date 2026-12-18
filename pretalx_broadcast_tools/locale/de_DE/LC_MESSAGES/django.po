@@ -40,12 +40,12 @@ msgstr "Einstellungen"
 #: pretalx_broadcast_tools/exporter.py
 #, python-brace-format
 msgid "Day {index}"
-msgstr ""
+msgstr "Tag {index}"
 
 #: pretalx_broadcast_tools/exporter.py
 #, python-brace-format
 msgid "Schedule {version}"
-msgstr ""
+msgstr "Programm {version}"
 
 #: pretalx_broadcast_tools/exporter.py
 msgid "DO NOT RECORD - DO NOT STREAM"
@@ -53,7 +53,7 @@ msgstr "NICHT AUFNEHMEN - NICHT STREAMEN"
 
 #: pretalx_broadcast_tools/exporter.py
 msgid "Track:"
-msgstr ""
+msgstr "Track:"
 
 #: pretalx_broadcast_tools/exporter.py
 msgid "Duration"
@@ -85,7 +85,7 @@ msgstr "Interne Notizen"
 
 #: pretalx_broadcast_tools/exporter.py
 msgid "Broadcast Tools PDF"
-msgstr ""
+msgstr "Broadcast-Tools-PDF"
 
 #: pretalx_broadcast_tools/forms.py
 msgid "Will be shown as talk title if there's currently no talk running."
@@ -124,19 +124,20 @@ msgstr "Erzeuge voctomix-Bauchbinden"
 
 #: pretalx_broadcast_tools/forms.py
 msgid "No lower content"
-msgstr ""
+msgstr "Kein unterer Inhalt"
 
 #: pretalx_broadcast_tools/forms.py
 msgid "QR code linking to the 'talk detail' page"
-msgstr ""
+msgstr "QR-Code, der auf die Vortrags-Seite verweist"
 
 #: pretalx_broadcast_tools/forms.py
 msgid "QR code linking to the feedback page of the currently running talk"
 msgstr ""
+"QR-Code, der auf die Feedback-Seite des aktuell laufenden Vortrags verweist"
 
 #: pretalx_broadcast_tools/forms.py
 msgid "session image uploaded by the speaker(s)"
-msgstr ""
+msgstr "Von den Vortragenden hochgeladenes Vortragsbild"
 
 #: pretalx_broadcast_tools/forms.py
 msgid ""
@@ -220,7 +221,7 @@ msgstr "Broadcast-Tools"
 
 #: pretalx_broadcast_tools/signals.py
 msgid "The broadcast tools settings have been modified."
-msgstr ""
+msgstr "Die Einstellungen der Broadcast-Tools wurden geändert."
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
 msgid "lower thirds"
@@ -228,24 +229,24 @@ msgstr "Bauchbinden"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
 msgid "Room not found. Please check your configuration."
-msgstr ""
+msgstr "Raum nicht gefunden. Bitte überprüfe deine Konfiguration."
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_timer.html
 msgid "Waiting for schedule ..."
-msgstr ""
+msgstr "Warte auf das Programm …"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_timer.html
 msgid "Error"
-msgstr ""
+msgstr "Fehler"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 msgid "Loading ..."
-msgstr ""
+msgstr "Lädt …"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/lower_thirds.html
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
@@ -254,6 +255,8 @@ msgid ""
 "Content should appear soon. If not, please verify you have Javascript "
 "enabled."
 msgstr ""
+"Der Inhalt sollte gleich erscheinen. Falls nicht, überprüfe bitte, ob "
+"JavaScript aktiviert ist."
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/orga.html
 msgid "broadcasting tools"
@@ -334,23 +337,23 @@ msgstr "Raum-Information"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 msgid "Backstage"
-msgstr ""
+msgstr "Backstage"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 msgid "Feedback QR Code"
-msgstr ""
+msgstr "Feedback-QR-Code"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 msgid "Leave Feedback by scanning the code or visiting"
-msgstr ""
+msgstr "Feedback geben per QR-Code oder unter"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 msgid "QR Code linking to URL below"
-msgstr ""
+msgstr "QR-Code, der auf die untenstehende Adresse verweist"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_info.html
 msgid "Talk image"
-msgstr ""
+msgstr "Vortragsbild"
 
 #: pretalx_broadcast_tools/templates/pretalx_broadcast_tools/room_timer.html
 msgid "room timer"
